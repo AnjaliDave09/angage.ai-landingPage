@@ -9,14 +9,14 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative py-16 overflow-hidden">
+    <footer className="relative pt-12 sm:pt-16 pb-8 overflow-hidden">
       {/* Full-width top border */}
       <div className="absolute top-0 left-0 right-0 h-px bg-border"></div>
       
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <div className="grid md:grid-cols-5 gap-12 mb-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="grid sm:grid-cols-2 md:grid-cols-5 gap-8 sm:gap-10 md:gap-12 mb-8 sm:mb-12">
           {/* Logo */}
           <div>
             <div className="flex items-center gap-2.5 mb-4">

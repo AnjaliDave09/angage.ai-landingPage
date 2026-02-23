@@ -5,6 +5,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
 
 @layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  
+  body {
+    overflow-x: hidden;
+  }
+  
   :root {
     --background: 220 22% 4%;
     --foreground: 210 15% 95%;
@@ -308,5 +321,40 @@
   .btn-modern:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 30px hsl(75 100% 57% / 0.3);
+  }
+
+  /* Pinterest-style button effect */
+  .btn-pinterest {
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 
+      0 1px 2px rgba(0, 0, 0, 0.1),
+      0 1px 1px rgba(0, 0, 0, 0.06);
+  }
+  .btn-pinterest::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .btn-pinterest:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+      0 20px 25px -5px rgba(153, 255, 0, 0.15),
+      0 10px 10px -5px rgba(153, 255, 0, 0.1),
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    filter: brightness(1.05);
+  }
+  .btn-pinterest:hover::before {
+    opacity: 1;
+  }
+  .btn-pinterest:active {
+    transform: translateY(-4px) scale(1);
+    transition: all 0.15s ease;
   }
 }

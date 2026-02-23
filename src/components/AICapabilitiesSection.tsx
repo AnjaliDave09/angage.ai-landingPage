@@ -106,21 +106,21 @@ export default function AICapabilitiesSection() {
   const [activeCapability, setActiveCapability] = useState(capabilities[0]);
 
   return (
-    <section id="capabilities" className="relative py-20 px-6 overflow-hidden border-t border-border">
+    <section id="capabilities" className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 overflow-hidden border-t border-border">
       <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-[300px_1fr] gap-10">
+        <div className="grid lg:grid-cols-[300px_1fr] gap-6 sm:gap-8 lg:gap-10">
           {/* Left Sidebar */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <p className="text-[11px] font-bold text-primary uppercase tracking-[0.25em] mb-3">AI CAPABILITIES</p>
-            <h2 className="font-display text-4xl lg:text-5xl font-bold text-foreground leading-[1.0] mb-3">
+            <p className="text-[10px] sm:text-[11px] font-bold text-primary uppercase tracking-[0.25em] mb-3 sm:mb-4">AI CAPABILITIES</p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground leading-[1.0] mb-3 sm:mb-4">
               Your always-on<br />
               <span className="text-electric">marketing strategist.</span>
             </h2>
-            <p className="text-sm text-muted-foreground mb-6">
+            <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6 leading-relaxed">
               {activeCapability.description || "10 AI use cases. From detecting anomalies to generating content to answering natural language queries about your data."}
             </p>
 
@@ -129,10 +129,10 @@ export default function AICapabilitiesSection() {
                 <button
                   key={cap.id}
                   onClick={() => setActiveCapability(cap)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all ${
+                  className={`w-full flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-left transition-all touch-manipulation min-h-[44px] ${
                     activeCapability.id === cap.id
                       ? "bg-primary/10 border border-primary/30 text-foreground"
-                      : "border border-border text-muted-foreground hover:border-primary/20 hover:text-foreground"
+                      : "border border-border text-muted-foreground hover:border-primary/20 hover:text-foreground active:bg-primary/5"
                   }`}
                 >
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${

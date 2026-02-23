@@ -32,27 +32,27 @@ const plans = [
 
 export default function PricingSection() {
   return (
-    <section id="pricing" className="relative pb-20 px-6 overflow-hidden">
+    <section id="pricing" className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 overflow-hidden">
       {/* Bg accent */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-primary/4 blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[800px] h-[400px] rounded-full bg-primary/4 blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12"
+          className="mb-8 sm:mb-12"
         >
-          <p className="text-[11px] font-bold text-primary uppercase tracking-[0.25em] mb-4">PRICING</p>
+          <p className="text-[10px] sm:text-[11px] font-bold text-primary uppercase tracking-[0.25em] mb-3 sm:mb-4">PRICING</p>
           <div>
-            <h2 className="font-display text-5xl lg:text-6xl font-bold text-foreground leading-[1.0] mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.0] mb-3 sm:mb-4">
               Enterprise intelligence. <span className="text-electric">SME pricing.</span>
             </h2>
-            <p className="text-muted-foreground text-lg leading-relaxed">No more $15K/month agency bills. Start free, scale when ready.</p>
+            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">No more $15K/month agency bills. Start free, scale when ready.</p>
           </div>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {plans.map((plan, i) => (
             <motion.div
               key={plan.name}
@@ -61,7 +61,7 @@ export default function PricingSection() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.6 }}
               whileHover={{ y: -16, scale: 1.03, rotate: [0, 0.5, -0.5, 0] }}
-              className={`relative rounded-3xl p-6 pt-8 border transition-all duration-500 ${
+              className={`relative rounded-2xl sm:rounded-3xl p-4 sm:p-6 pt-6 sm:pt-8 border transition-all duration-500 ${
                 plan.highlight
                   ? "border-primary/60 glass-strong glow-lg overflow-visible card-hover"
                   : "border-border glass overflow-hidden hover:border-primary/40 hover:glow-sm"
@@ -115,35 +115,14 @@ export default function PricingSection() {
                 </ul>
 
                 <a href="#cta">
-                  <motion.button
-                    whileHover={{ scale: 1.03, y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="w-full py-3.5 rounded-xl text-sm font-bold font-display tracking-wide transition-all duration-300 border border-primary text-primary glow-sm hover:glow-md relative overflow-hidden group"
+                  <button
+                    className="w-full py-3.5 rounded-xl text-sm font-bold font-display tracking-wide border border-primary text-primary relative overflow-hidden btn-pinterest"
                     style={{
                       backgroundColor: 'hsl(75 45% 22%)',
                     }}
                   >
-                    {/* Shimmer sweep effect */}
-                    <motion.div
-                      className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"
-                      style={{
-                        background: 'linear-gradient(90deg, transparent, rgba(153, 255, 0, 0.2), transparent)',
-                      }}
-                    />
-                    {/* Animated border glow */}
-                    <motion.div
-                      className="absolute inset-0 rounded-xl border-2 border-primary opacity-0 group-hover:opacity-100"
-                      animate={{
-                        boxShadow: [
-                          '0 0 8px hsl(75 100% 57% / 0.3)',
-                          '0 0 16px hsl(75 100% 57% / 0.5)',
-                          '0 0 8px hsl(75 100% 57% / 0.3)',
-                        ],
-                      }}
-                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                    />
                     <span className="relative z-10">{plan.cta}</span>
-                  </motion.button>
+                  </button>
                 </a>
               </div>
             </motion.div>

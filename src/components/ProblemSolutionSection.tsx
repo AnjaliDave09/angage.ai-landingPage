@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 export default function ProblemSolutionSection() {
   return (
-    <section className="relative py-16 lg:py-20 px-6 overflow-hidden">
+    <section className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto relative">
         {/* Large FRAGMENTED text - Background */}
         <motion.div
@@ -17,18 +17,18 @@ export default function ProblemSolutionSection() {
         </motion.div>
 
         {/* Problem Section */}
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start relative z-10">
+        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-start relative z-10">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-[11px] font-bold text-primary uppercase tracking-[0.25em] mb-4">THE PROBLEM</p>
-            <h2 className="font-display text-4xl lg:text-5xl xl:text-6xl font-bold text-foreground leading-[1.1] mb-4">
+            <p className="text-[10px] sm:text-[11px] font-bold text-primary uppercase tracking-[0.25em] mb-3 sm:mb-4">THE PROBLEM</p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-foreground leading-[1.1] mb-3 sm:mb-4">
               SMEs are drowning in data silos.
             </h2>
-            <p className="text-base lg:text-lg text-muted-foreground mb-6">
+            <p className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-4 sm:mb-6">
               We built the life raft.
             </p>
 

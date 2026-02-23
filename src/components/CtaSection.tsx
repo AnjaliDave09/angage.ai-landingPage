@@ -81,7 +81,7 @@ function WaitlistFormLarge() {
         <motion.form 
           key="form" 
           onSubmit={handleSubmit} 
-          className="flex flex-col sm:flex-row gap-3 w-full max-w-lg mx-auto"
+          className="flex flex-col sm:flex-row gap-3 w-full max-w-lg mx-auto px-4 sm:px-0"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
@@ -97,7 +97,7 @@ function WaitlistFormLarge() {
               onBlur={() => setIsFocused(false)}
               placeholder="name@company.com"
               required
-              className="w-full glass-strong border border-border rounded-xl px-5 py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-all duration-300"
+              className="w-full glass-strong border border-border rounded-xl px-4 sm:px-5 py-3 sm:py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-all duration-300 text-sm sm:text-base touch-manipulation"
             />
             {isFocused && (
               <motion.div
@@ -109,34 +109,13 @@ function WaitlistFormLarge() {
               />
             )}
           </motion.div>
-          <motion.button
+          <button
             type="submit"
-            whileHover={{ scale: 1.05, y: -3 }}
-            whileTap={{ scale: 0.97 }}
-            className="shrink-0 px-8 py-4 rounded-xl border border-primary text-primary font-black font-display tracking-wide glow-md hover:glow-lg transition-all duration-300 text-sm flex items-center gap-2 relative overflow-hidden group"
+            className="shrink-0 px-6 sm:px-8 py-3 sm:py-4 rounded-xl border border-primary text-primary font-black font-display tracking-wide text-sm flex items-center justify-center gap-2 relative overflow-hidden btn-pinterest touch-manipulation min-h-[44px]"
             style={{
               backgroundColor: 'hsl(75 45% 22%)',
             }}
           >
-            {/* Shimmer effect */}
-            <motion.div
-              className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"
-              style={{
-                background: 'linear-gradient(90deg, transparent, rgba(153, 255, 0, 0.2), transparent)',
-              }}
-            />
-            {/* Border glow animation */}
-            <motion.div
-              className="absolute inset-0 rounded-xl border-2 border-primary opacity-0 group-hover:opacity-100"
-              animate={{
-                boxShadow: [
-                  '0 0 10px hsl(75 100% 57% / 0.3)',
-                  '0 0 20px hsl(75 100% 57% / 0.5)',
-                  '0 0 10px hsl(75 100% 57% / 0.3)',
-                ],
-              }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
             <span className="relative z-10 flex items-center gap-2">
               Get Early Access
               <motion.svg 
@@ -151,7 +130,7 @@ function WaitlistFormLarge() {
                 <path d="M6 12L10 8L6 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </motion.svg>
             </span>
-          </motion.button>
+          </button>
         </motion.form>
       )}
     </AnimatePresence>
@@ -160,7 +139,7 @@ function WaitlistFormLarge() {
 
 export default function CtaSection() {
   return (
-    <section id="cta" className="relative py-32 px-6 overflow-hidden">
+    <section id="cta" className="relative py-16 sm:py-24 lg:py-32 px-4 sm:px-6 overflow-hidden">
       {/* Enhanced animated glows */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <motion.div 
@@ -285,7 +264,7 @@ export default function CtaSection() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.h2 
-            className="font-display text-5xl lg:text-7xl xl:text-8xl font-bold text-foreground leading-[1.0] mb-6"
+            className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-bold text-foreground leading-[1.0] mb-4 sm:mb-6"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -293,7 +272,7 @@ export default function CtaSection() {
           >
             Stop guessing.<br />
             <motion.span 
-              className="text-electric gradient-text inline-block"
+              className="text-electric gradient-text"
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -304,7 +283,7 @@ export default function CtaSection() {
           </motion.h2>
 
           <motion.p 
-            className="text-lg lg:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg lg:text-xl text-muted-foreground mb-6 sm:mb-8 lg:mb-10 max-w-2xl mx-auto leading-relaxed px-4 sm:px-0"
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

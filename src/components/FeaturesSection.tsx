@@ -64,7 +64,7 @@ const cardVariants: Variants = {
 
 export default function FeaturesSection() {
   return (
-    <section id="features" className="relative pb-20 px-6 overflow-hidden">
+    <section id="features" className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 overflow-hidden">
       {/* Decorative */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-24 bg-gradient-to-b from-primary/40 to-transparent pointer-events-none" />
 
@@ -77,13 +77,13 @@ export default function FeaturesSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <p className="text-[11px] font-bold text-primary uppercase tracking-[0.25em] mb-4">FEATURES</p>
-            <div className="grid lg:grid-cols-2 gap-12 items-end">
-              <h2 className="font-display text-5xl lg:text-6xl font-bold text-foreground leading-[1.0]">
+            <p className="text-[10px] sm:text-[11px] font-bold text-primary uppercase tracking-[0.25em] mb-3 sm:mb-4">FEATURES</p>
+            <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-end">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.0] mb-4 lg:mb-0">
                 Everything you need.<br />
                 <span className="text-electric">Nothing you don't.</span>
               </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
                 From unified data to AI-powered insights, every feature exists because it solves a real problem for real marketing teams.
               </p>
             </div>

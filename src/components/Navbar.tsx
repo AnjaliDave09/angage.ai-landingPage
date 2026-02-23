@@ -42,12 +42,12 @@ export default function Navbar() {
       </a>
 
       {/* Nav links */}
-      <div className="hidden md:flex items-center gap-8">
+      <div className="hidden md:flex items-center gap-6 lg:gap-8">
         {navItems.map(item => (
           <motion.a
             key={item.label}
             href={item.href}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
+            className="text-xs md:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
             whileHover={{ y: -2 }}
           >
             {item.label}
@@ -57,36 +57,15 @@ export default function Navbar() {
       </div>
 
       {/* CTA */}
-      <motion.a
+      <a
         href="#cta"
-        whileHover={{ scale: 1.05, y: -2 }}
-        whileTap={{ scale: 0.95 }}
-        className="px-5 py-2.5 rounded-xl border border-primary text-primary text-sm font-bold font-display hover:glow-md transition-all duration-300 relative overflow-hidden group"
+        className="px-4 md:px-5 py-2 md:py-2.5 rounded-xl border border-primary text-primary text-xs md:text-sm font-bold font-display relative overflow-hidden btn-pinterest touch-manipulation"
         style={{
           backgroundColor: 'hsl(75 45% 22%)',
         }}
       >
-        {/* Shimmer effect */}
-        <motion.div
-          className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"
-          style={{
-            background: 'linear-gradient(90deg, transparent, rgba(153, 255, 0, 0.2), transparent)',
-          }}
-        />
-        {/* Pulsing border glow */}
-        <motion.div
-          className="absolute inset-0 rounded-xl border-2 border-primary opacity-0 group-hover:opacity-100"
-          animate={{
-            boxShadow: [
-              '0 0 8px hsl(75 100% 57% / 0.3)',
-              '0 0 16px hsl(75 100% 57% / 0.5)',
-              '0 0 8px hsl(75 100% 57% / 0.3)',
-            ],
-          }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        />
         <span className="relative z-10">JOIN WAITLIST</span>
-      </motion.a>
+      </a>
     </motion.nav>
   );
 }

@@ -31,45 +31,24 @@ function WaitlistForm() {
           </div>
         </motion.div>
       ) : (
-        <motion.form key="form" onSubmit={handleSubmit} className="flex gap-0 w-full max-w-md group">
+        <motion.form key="form" onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-0 w-full max-w-md group">
           <input
             type="email"
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder="name@company.com"
             required
-            className="flex-1 bg-card/80 backdrop-blur-sm border border-border border-r-0 px-5 py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-sm font-mono rounded-l-xl"
+            className="flex-1 bg-card/80 backdrop-blur-sm border border-border sm:border-r-0 px-4 sm:px-5 py-3 sm:py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-sm font-mono rounded-t-xl sm:rounded-l-xl sm:rounded-tr-none touch-manipulation"
           />
-          <motion.button
+          <button
             type="submit"
-            whileHover={{ scale: 1.03, x: -2 }}
-            whileTap={{ scale: 0.97 }}
-            className="shrink-0 px-8 py-4 border border-primary text-primary text-xs font-black font-display tracking-[0.15em] uppercase transition-all duration-300 glow-md relative overflow-hidden rounded-r-xl group-hover:glow-lg"
+            className="shrink-0 px-6 sm:px-8 py-3 sm:py-4 border border-primary text-primary text-xs font-black font-display tracking-[0.15em] uppercase relative overflow-hidden rounded-b-xl sm:rounded-r-xl sm:rounded-bl-none btn-pinterest touch-manipulation min-h-[44px]"
             style={{
               backgroundColor: 'hsl(75 45% 22%)',
             }}
           >
-            {/* Shimmer effect */}
-            <motion.div
-              className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"
-              style={{
-                background: 'linear-gradient(90deg, transparent, rgba(153, 255, 0, 0.2), transparent)',
-              }}
-            />
-            {/* Pulsing border glow */}
-            <motion.div
-              className="absolute inset-0 rounded-r-xl border-2 border-primary opacity-0 group-hover:opacity-100"
-              animate={{
-                boxShadow: [
-                  '0 0 8px hsl(75 100% 57% / 0.3)',
-                  '0 0 16px hsl(75 100% 57% / 0.5)',
-                  '0 0 8px hsl(75 100% 57% / 0.3)',
-                ],
-              }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
             <span className="relative z-10">JOIN WAITLIST</span>
-          </motion.button>
+          </button>
         </motion.form>
       )}
     </AnimatePresence>
@@ -123,8 +102,8 @@ export default function HeroSection() {
         style={{ opacity: 0.5 }}
       />
 
-      <div className="flex-1 max-w-7xl mx-auto w-full px-6 pt-24 pb-12">
-        <div className="grid lg:grid-cols-[1fr_1fr] gap-12 lg:gap-20 min-h-[calc(100vh-96px)] items-center">
+      <div className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 pt-20 sm:pt-24 pb-8 sm:pb-12">
+        <div className="grid lg:grid-cols-[1fr_1fr] gap-8 sm:gap-12 lg:gap-20 min-h-[calc(100vh-80px)] sm:min-h-[calc(100vh-96px)] items-center">
 
           {/* LEFT — copy */}
           <div className="flex flex-col">
